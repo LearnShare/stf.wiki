@@ -42,7 +42,7 @@ Server ready, "3a327c77255f_lwh" 32f5463a-480e-43d5-b5c4-54b9a4ecd59b
 
 启动 Docker 镜像 `sudo docker run -i -t openstf/stf /bin/bash`
 
-启动 stf 服务，并制定服务 IP：`RETHINKDB_PORT_28015_TCP=tcp://172.17.0.2:28015 stf local --public-ip 172.17.0.3`
+启动 stf 服务，并指定服务 IP：`RETHINKDB_PORT_28015_TCP=tcp://172.17.0.2:28015 stf local --public-ip 172.17.0.3`
 
 >INF/app 376 [*] Using pre-built resources  
 INF/app 376 [*] Listening on port **7105**
