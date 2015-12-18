@@ -44,7 +44,23 @@ Server ready, "3a327c77255f_lwh" 32f5463a-480e-43d5-b5c4-54b9a4ecd59b
 
 启动 stf 服务，并指定服务 IP：`RETHINKDB_PORT_28015_TCP=tcp://172.17.0.2:28015 stf local --public-ip 172.17.0.3`
 
->INF/app 376 [*] Using pre-built resources  
-INF/app 376 [*] Listening on port **7105**
+>INF/app 376 [\*] Using pre-built resources  
+INF/app 376 [\*] Listening on port **7105**
 
 通过上面指定的 IP，和服务所在端口 172.17.0.3:7105 即可访问 STF 的 Web 页面。
+
+### 安装 ADB
+
+从 [Installing the Android SDK](http://developer.android.com/sdk/installing/index.html) 下载 Android Studio/android sdk，安装（或解压缩），运行并下载 sdk 中的 platform-tools，其中就包含了 adb。
+
+将 sdk/platform-tools/ 目录添加到系统变量中，使 adb 可以在任意位置访问到。
+
+### 连接 Android 设备
+
+打开开发者选项中的 [Android 调试] 功能，通过 USB 线或 [Google search: adb wifi](https://www.google.com/#newwindow=1&q=adb%20wifi) 的方式连接设备。连接成功后，可以执行 `adb devices` 来查看设备是否已连接：
+
+>adb devices  
+List of devices attached  
+12.34.56.*:5555	device
+
+### 待续
