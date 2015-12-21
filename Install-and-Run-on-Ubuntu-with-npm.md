@@ -17,4 +17,19 @@ curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
+### RethinkDB
+
+参考 [Install RethinkDB on Ubuntu](http://rethinkdb.com/docs/install/ubuntu/) 安装 RethinkDB：
+
+```
+# 1. 添加源
+source /etc/lsb-release && echo "deb http://download.rethinkdb.com/apt $DISTRIB_CODENAME main" | sudo tee /etc/apt/sources.list.d/rethinkdb.list
+# 2. 添加 key
+wget -qO- https://download.rethinkdb.com/apt/pubkey.gpg | sudo apt-key add -
+# 3. 更新缓存
+sudo apt-get update
+# 4. 安装 rethinkdb
+sudo apt-get install rethinkdb
+```
+
 ### 待续
