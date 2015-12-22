@@ -94,6 +94,12 @@ git config --global user.email "youremail@domain.com"
 sudo apt-get install build-essential
 ```
 
+### ADB
+
+```
+sudo apt-get install android-tools-adb
+```
+
 安装 STF
 ----
 
@@ -136,4 +142,42 @@ sudo node-gyp install --dist-url https://npm.taobao.org/mirrors/node
 sudo npm install -g stf --registry=https://registry.npm.taobao.org
 ```
 
-### 待续
+运行
+----
+
+### 将被测设备连接到主机
+
+1. 将被测设备的 开发者选项 打开，启用 USB 调试；
+2. 通过 USB 线连接设备到主机，在弹出的对话框中勾选 一律允许，然后点击确定。
+
+### 安装 STFService.apk 到被测设备
+
+可以在这里 [下载 STFService.apk](https://github.com/openstf/stf/tree/master/vendor/STFService)，也可以通过 [STFService.apk 源码](https://github.com/openstf/STFService.apk) 编译。
+
+### 启动被测设备的 STFService 进程
+
+```
+adb shell am startservice --user 0 \
+    -a jp.co.cyberagent.stf.ACTION_START \
+    -n jp.co.cyberagent.stf/.Service
+```
+
+### 启动 rethinkdb
+
+```
+rethinkdb
+```
+
+可以通过浏览器访问 <http://127.0.0.1:8080/> 页面来管理 rethinkdb。
+
+### 启动 stf
+
+```
+stf local
+```
+
+通过浏览器访问 <http://localhost:7100/> 打开 STF 的管理页面，输入任意的用户名和邮箱进入。
+
+参考 Settings -> Keys 页面的帮助文档，添加 adb key。
+
+DONE :laughing: 
