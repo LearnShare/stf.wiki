@@ -32,4 +32,37 @@ sudo apt-get update
 sudo apt-get install rethinkdb
 ```
 
+### GraphicsMagick
+
+```
+# 1. 安装 GraphicsMagick
+sudo apt-get install graphicsmagick
+```
+
+### ZeroMQ
+
+参考 [zeromq.node Wiki: Installation](https://github.com/JustinTulloss/zeromq.node/wiki/Installation) 安装 libzmq-dev
+
+```
+# 1. 添加源
+sudo add-apt-repository ppa:chris-lea/zeromq
+sudo add-apt-repository ppa:chris-lea/libpgm
+# 2. 更新缓存
+sudo apt-get update
+# 3. 安装 libzmq
+sudo apt-get install libzmq-dev
+```
+
+### yasm
+
+```
+sudo apt-get install yasm
+```
+
+### pkg-config
+
+```
+sudo apt-get install pkg-config
+```
+
 ### 待续
