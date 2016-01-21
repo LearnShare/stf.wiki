@@ -180,4 +180,12 @@ stf local
 
 参考 Settings -> Keys 页面的帮助文档，添加 adb key。
 
+可以在启动时加入 `--public-ip` 参数，使网络中的其他人可以通过该 IP 访问 STF：
+
+```
+stf local --public-ip 12.34.56.78
+```
+
+访问 <http://12.34.56.78:7100/> 即可。
+
 DONE :laughing: 
