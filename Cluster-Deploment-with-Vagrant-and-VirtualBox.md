@@ -82,3 +82,59 @@ id       name    provider   state   directory
 ca497d1  core-02 virtualbox running */setup-examples/coreos
 8b229b2  core-03 virtualbox running */setup-examples/coreos
 ```
+
+### 3. 配置 Fleet
+
+```
+export FLEETCTL_ENDPOINT=http://172.17.8.101:2379
+```
+
+运行 `fleetctl list-machines` 来查看信息：
+
+```
+MACHINE		IP		METADATA
+1ac74909...	172.17.8.101	role=nginx
+85abc871...	172.17.8.103	role=devside
+e17b095f...	172.17.8.102	role=appside
+```
+
+### 4. 部署 STF
+
+1\. 将服务提交到 fleet
+
+```
+cd setup-examples/coreos/
+fleetctl submit ./unit_files/*
+```
+
+2\. 启动 rethinkdb 服务
+
+```
+fleetctl start adbd rethinkdb-proxy-28015
+```
+
+初次执行这一步，需要下载 Docker，所以会消耗很多时间，可以运行 `fleetctl list-units` 来查看服务的状态：
+
+初始状态：
+
+```
+UNIT				MACHINE				ACTIVE		SUB
+adbd.service			1ac74909.../172.17.8.101	activating	start-pre
+adbd.service			85abc871.../172.17.8.103	activating	start-pre
+adbd.service			e17b095f.../172.17.8.102	activating	start-pre
+rethinkdb-proxy-28015.service	1ac74909.../172.17.8.101	activating	start-pre
+rethinkdb-proxy-28015.service	85abc871.../172.17.8.103	activating	start-pre
+rethinkdb-proxy-28015.service	e17b095f.../172.17.8.102	activating	start-pre
+```
+
+完成状态：
+
+```
+UNIT				MACHINE				ACTIVE		SUB
+adbd.service			1ac74909.../172.17.8.101	active  	running
+adbd.service			85abc871.../172.17.8.103	active  	running
+adbd.service			e17b095f.../172.17.8.102	active  	running
+rethinkdb-proxy-28015.service	1ac74909.../172.17.8.101	active  	running
+rethinkdb-proxy-28015.service	85abc871.../172.17.8.103	active  	running
+rethinkdb-proxy-28015.service	e17b095f.../172.17.8.102	active  	running
+```
