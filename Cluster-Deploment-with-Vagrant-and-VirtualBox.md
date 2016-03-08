@@ -125,7 +125,7 @@ fleetctl start adbd rethinkdb-proxy-28015
 初始状态：
 
 ```
-UNIT				MACHINE				ACTIVE		SUB
+UNIT                            MACHINE                         ACTIVE          SUB
 adbd.service                    1ac74909.../172.17.8.101	activating	start-pre
 adbd.service                    85abc871.../172.17.8.103	activating	start-pre
 adbd.service                    e17b095f.../172.17.8.102	activating	start-pre
@@ -137,7 +137,7 @@ rethinkdb-proxy-28015.service   e17b095f.../172.17.8.102	activating	start-pre
 完成状态：
 
 ```
-UNIT				MACHINE				ACTIVE		SUB
+UNIT                            MACHINE                         ACTIVE          SUB
 adbd.service                    1ac74909.../172.17.8.101	active  	running
 adbd.service                    85abc871.../172.17.8.103	active  	running
 adbd.service                    e17b095f.../172.17.8.102	active  	running
