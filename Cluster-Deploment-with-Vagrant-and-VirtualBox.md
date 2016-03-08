@@ -11,6 +11,13 @@ and
 + Vagrant
 + VirtualBox
 
+相关命令：
+
+```
+vagrant box list // 显示所有镜像
+vagrant box remove [NAME] [--box-version=0.0.0] // 删除名称为 NAME （且版本号为 0.0.0）的镜像
+```
+
 搭建
 ----
 
