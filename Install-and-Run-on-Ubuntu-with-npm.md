@@ -150,18 +150,6 @@ sudo npm install -g stf --registry=https://registry.npm.taobao.org
 1. 将被测设备的 开发者选项 打开，启用 USB 调试；
 2. 通过 USB 线连接设备到主机，在弹出的对话框中勾选 一律允许，然后点击确定。
 
-### 安装 STFService.apk 到被测设备
-
-可以在这里 [下载 STFService.apk](https://github.com/openstf/stf/tree/master/vendor/STFService)，也可以通过 [STFService.apk 源码](https://github.com/openstf/STFService.apk) 编译。
-
-### 启动被测设备的 STFService 进程
-
-```
-adb shell am startservice --user 0 \
-    -a jp.co.cyberagent.stf.ACTION_START \
-    -n jp.co.cyberagent.stf/.Service
-```
-
 ### 启动 rethinkdb
 
 ```
